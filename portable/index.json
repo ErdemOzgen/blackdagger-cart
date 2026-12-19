@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "templates": [
+    {
+      "id": "inventory-totals",
+      "title": "Inventory totals",
+      "description": "Calculate available units across local package groups.",
+      "sha256": "01a2662a684c2593ab2aaac2e72a2fe7cab9d36f50b33e67c389e71cb0a85b71"
+    },
+    {
+      "id": "package-sizes",
+      "title": "Package sizes",
+      "description": "Summarize package sizes in megabytes before distribution.",
+      "sha256": "fa97e1cf2f61587e9d9b4deb8bf6095acb8e840f3dee4ce78e734ae4d59b0c5a"
+    },
+    {
+      "id": "artifact-versions",
+      "title": "Artifact versions",
+      "description": "Count distinct revisions in an offline inventory.",
+      "sha256": "dd556928ac20a545e031442f8ad36907ffd3914222d2b6406d485db66b1ed6a5"
+    },
+    {
+      "id": "release-checksum-report",
+      "title": "Release manifest report",
+      "description": "Inspect offline package metadata, render a release summary and verify the stored artifact.",
+      "sha256": "fe8ec734ea4ea4d98f30193b12f8ca75087b25c8316d995466b94a09de5f7670",
+      "mode": "actions"
+    },
+    {
+      "id": "state-migration-check",
+      "title": "State migration check",
+      "description": "Exercise workflow state writes, reads, diffs and listing before emitting a migration summary.",
+      "sha256": "f45eb3f6d1d4bf908f1c20f2c93ba14c4de607ffa8439f9f138131a8d77be95d",
+      "mode": "actions"
+    }
+  ]
+}

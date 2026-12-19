@@ -1,0 +1,19 @@
+name: package-sizes
+steps:
+  - name: minimum
+    executor: jq
+    command: '.items | min'
+    script: |
+      {"items":[42,16,15,86,42]}
+  - name: maximum
+    depends: [minimum]
+    executor: jq
+    command: '.items | max'
+    script: |
+      {"items":[42,16,15,86,42]}
+  - name: total
+    depends: [maximum]
+    executor: jq
+    command: '.items | add'
+    script: |
+      {"items":[42,16,15,86,42]}

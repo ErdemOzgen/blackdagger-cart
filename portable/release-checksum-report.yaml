@@ -1,0 +1,40 @@
+name: release-checksum-report
+actions:
+  manifest.log:
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [pkg]
+      properties:
+        pkg: {type: string}
+    template:
+      action: log.write
+      with: {message: 'Package {{ .input.pkg }} manifest checked'}
+steps:
+  - name: read_version
+    action: data.pick
+    with:
+      key: version
+      json: '{"package":"blackcart-bundle","version":"2.6.1","verified":true}'
+  - name: render_manifest
+    depends: [read_version]
+    action: template.render
+    with:
+      text: 'Bundle {{ .input.package }} v{{ .input.version }} verified={{ .input.verified }}'
+      json: '{"package":"blackcart-bundle","version":"2.6.1","verified":true}'
+  - name: store_manifest
+    depends: [render_manifest]
+    action: artifact.write
+    with:
+      key: release_manifest
+      value: 'blackcart-bundle-2.6.1'
+  - name: verify_stored
+    depends: [store_manifest]
+    action: artifact.read
+    with:
+      key: release_manifest
+  - name: record_check
+    depends: [verify_stored]
+    action: manifest.log
+    with:
+      pkg: 'blackcart-bundle'
