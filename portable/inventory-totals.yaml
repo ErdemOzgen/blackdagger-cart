@@ -1,0 +1,19 @@
+name: inventory-totals
+steps:
+  - name: count
+    executor: jq
+    command: '.items | length'
+    script: |
+      {"items":[17,24,31,11]}
+  - name: total
+    depends: [count]
+    executor: jq
+    command: '.items | add'
+    script: |
+      {"items":[17,24,31,11]}
+  - name: maximum
+    depends: [total]
+    executor: jq
+    command: '.items | max'
+    script: |
+      {"items":[17,24,31,11]}

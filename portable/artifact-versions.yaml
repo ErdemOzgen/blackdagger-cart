@@ -1,0 +1,13 @@
+name: artifact-versions
+steps:
+  - name: count
+    executor: jq
+    command: '.items | length'
+    script: |
+      {"items":[1,2,3,3,2,3,4]}
+  - name: distinct
+    depends: [count]
+    executor: jq
+    command: '.items | unique | length'
+    script: |
+      {"items":[1,2,3,3,2,3,4]}

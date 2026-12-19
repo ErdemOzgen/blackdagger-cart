@@ -1,0 +1,22 @@
+name: state-migration-check
+steps:
+  - name: set_schema
+    action: state.set
+    with: {key: schema_version, value: '2'}
+  - name: set_checksum
+    action: state.set
+    with: {key: bundle_status, value: 'verified'}
+  - name: verify_schema
+    depends: [set_schema]
+    action: state.get
+    with: {key: schema_version}
+  - name: diff_state
+    depends: [verify_schema, set_checksum]
+    action: state.diff
+  - name: list_state
+    depends: [diff_state]
+    action: state.list
+  - name: emit_summary
+    depends: [list_state]
+    action: outputs.write
+    with: {value: 'migration-state-ok'}
