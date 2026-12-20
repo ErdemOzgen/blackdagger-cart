@@ -1,32 +1,43 @@
 <p align="center">
-  <img src="./assets/images/blackdagger.png" width="146" alt="BlackDagger">
+  <img src="./assets/images/blackdagger.png" width="140" alt="BlackDagger">
 </p>
 
-# BlackDagger · Cart Workflows
+<h1 align="center">BlackDagger · Cart Workflows</h1>
 
-The [portable index](portable/index.json) provides **5 reviewed, offline examples** for **BlackDagger v3** (3 cross-edition `jq` calculation templates and 2 multi-action portable templates).
+<p align="center">
+  Five verified, offline-ready package and migration templates bundled directly into <strong>BlackDagger v3</strong> (<code>3.0.0-local</code>), plus a tamper-evident audit archive of 40 legacy YAML definitions.
+</p>
 
-## What's New in v3
+---
 
-- Added **Release manifest report** (`data.pick`, `template.render`, `artifact.write`, `artifact.read`, custom wrapper `manifest.log`) and **State migration check** (`state.set`, `state.get`, `state.diff`, `state.list`, `outputs.write`).
-- Completed static Classic and Portable compatibility analysis for all **40 historical YAML files** in [ARCHIVE.md](ARCHIVE.md) without executing or modifying any legacy file (`40/40` Classic static parse valid, `0/40` Portable valid).
+## Included Templates ([portable/index.json](portable/index.json))
 
-## Portable templates
-
-| Example | Mode | What it demonstrates |
+| Template | Engine | What it demonstrates |
 | --- | --- | --- |
-| [Inventory totals](portable/inventory-totals.yaml) | Cross-edition (`jq`) | Calculate available units across local package groups. |
-| [Package sizes](portable/package-sizes.yaml) | Cross-edition (`jq`) | Summarize package sizes in megabytes before distribution. |
-| [Artifact versions](portable/artifact-versions.yaml) | Cross-edition (`jq`) | Count distinct revisions in an offline inventory. |
-| [Release manifest report](portable/release-checksum-report.yaml) | Portable actions | Render, archive, read back, and log an offline release bundle manifest. |
-| [State migration check](portable/state-migration-check.yaml) | Portable actions | Exercise workflow state `set`/`get`/`diff`/`list` checks and emit a migration summary. |
+| [Inventory totals](portable/inventory-totals.yaml) | Cross-edition (`jq`) | Count groups, sum available units, and find peak inventory. |
+| [Package sizes](portable/package-sizes.yaml) | Cross-edition (`jq`) | Summarize minimum, maximum, and total package sizes in megabytes. |
+| [Artifact versions](portable/artifact-versions.yaml) | Cross-edition (`jq`) | Count total entries and distinct revisions in an offline bundle. |
+| [Release manifest report](portable/release-checksum-report.yaml) | Portable actions | Render, store, read back, and log a verified release manifest artifact. |
+| [State migration check](portable/state-migration-check.yaml) | Portable actions | Exercise `state.set`, `state.get`, `state.diff`, and `state.list` before emitting a migration summary. |
 
-## Try a copy
+## Try Any Template in Seconds
 
-Open **Library** in BlackDagger, select an example, and choose **Use template**. Validate the graph in the **Editor** and select **Start**. Compare **Masked output** with the [expected results](../../blackdagger/docs/source/components/workflow-collections.rst). Each copied workflow receives its own ID and version history independent of future library updates.
+1. Start BlackDagger with `./bin/blackdagger start-all`.
+2. Open **Library**, pick a template, and click **Use template**.
+3. Validate the graph in **Editor**, click **Start**, and compare **Masked output** against the [documented expected results](../../blackdagger/docs/source/components/workflow-collections.rst).
 
-## Maintain the collection
+Every copied workflow gets its own stable ID and 20-revision version history, independent of future library updates.
 
-Keep the template ID, filename, version 1 `portable/index.json`, and SHA-256 digest synchronized. From the shared workspace root, run `python3 -B blackdagger/acceptance/library.py` to verify all 15 templates against BlackDagger's embedded library. Review the [authoring guide](../../blackdagger/docs/source/components/blackdagger-yamls.rst) before contributing changes.
+## Maintaining This Collection
 
-The [historical inventory](ARCHIVE.md) catalogs all 40 untouched top-level legacy files with SHA-256 digests and static compatibility findings. Keep legacy files separate from active Portable workflow directories.
+Keep each template's ID, filename, `portable/index.json`, and SHA-256 digest in sync, then verify all 15 workspace templates from the shared parent directory:
+
+```sh
+python3 -B blackdagger/acceptance/library.py
+```
+
+Read the [workflow authoring guide](../../blackdagger/docs/source/components/blackdagger-yamls.rst) before adding or modifying templates.
+
+## Legacy Archive ([ARCHIVE.md](ARCHIVE.md))
+
+All **40 historical top-level YAML files** remain untouched and excluded from Portable execution. Each file is indexed with its SHA-256 digest and static compatibility check (`40/40` Classic static parse valid, `0/40` Portable valid).
