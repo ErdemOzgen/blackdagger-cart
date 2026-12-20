@@ -1,0 +1,23 @@
+name: config-drift-audit
+steps:
+  - name: set_baseline
+    action: state.set
+    with:
+      key: loopback_only
+      value: "true"
+  - name: set_profile
+    action: state.set
+    with:
+      key: container_uid
+      value: "65532"
+  - name: compute_diff
+    depends: [set_baseline, set_profile]
+    action: state.diff
+  - name: list_keys
+    depends: [compute_diff]
+    action: state.list
+  - name: emit_audit
+    depends: [list_keys]
+    action: outputs.write
+    with:
+      value: "config-drift-zero"

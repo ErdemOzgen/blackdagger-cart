@@ -1,0 +1,33 @@
+name: bundle-rollback-drill
+actions:
+  rollback.note:
+    input_schema:
+      type: object
+      additionalProperties: false
+      required: [target]
+      properties:
+        target: {type: string}
+    template:
+      action: log.write
+      with: {message: "Rollback readiness verified for {{ .input.target }}"}
+steps:
+  - name: write_snapshot
+    action: artifact.write
+    with:
+      key: rollback_manifest
+      value: "prior-verified-snapshot"
+  - name: verify_snapshot
+    depends: [write_snapshot]
+    action: artifact.read
+    with:
+      key: rollback_manifest
+  - name: record_drill
+    depends: [verify_snapshot]
+    action: rollback.note
+    with:
+      target: "blackcart-local"
+  - name: emit_ready
+    depends: [record_drill]
+    action: outputs.write
+    with:
+      value: "rollback-drill-passed"

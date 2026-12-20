@@ -1,10 +1,10 @@
 # Cart historical inventory
 
-The following 40 files are retained unchanged for source history. Each file was inspected statically with both the Classic parser (`internal/dag.LoadWithoutEval`, no expansion or execution) and the Portable validator (`management validate`). No legacy workflow was executed, converted, or activated. For offline workflows, choose one of the [maintained portable examples](README.md).
+The following 40 legacy Classic files are archived unchanged under `legacy-archive/` for source history. Each file was inspected statically with both the Classic parser (`internal/dag.LoadWithoutEval`, no expansion or execution) and the Portable validator (`blackdagger validate`). No legacy workflow was executed, converted, or activated. For v3-compatible defensive package, SBOM, and remediation workflows, choose one of the [maintained portable examples](README.md).
 
-Summary: **40 of 40** parse cleanly in Classic (`command` executor with `params`); **0 of 40** validate in Portable (all 40 fail `YAML:document`). All 40 reference external reconnaissance, target-scanning, or security-probing tools and remain **excluded** per security boundaries (no offensive capability expansion and no external targets).
+Summary: **40 of 40** parse cleanly in Classic (`command` executor with `params`); **0 of 40** validate in Portable (all 40 fail `YAML:document`). All 40 reference external reconnaissance, target-scanning, or security-probing tools and remain **archived & excluded** per security boundaries (no offensive capability expansion and no external targets).
 
-| Top-level file | SHA-256 | Steps | Classic static | Portable static | Compatibility & security decision |
+| Archived file (`legacy-archive/`) | SHA-256 | Steps | Classic static | Portable static | Compatibility & security decision |
 | --- | --- | ---: | --- | --- | --- |
 | `CART-01-GeneralWebScan.yaml` | `8908af630f0ad97516ca738a8793bbc413c3baec3a93fbc1ab9710c0beade69a` | 2 | Valid (`command`, `params`) | Rejected (`YAML:document`) | Excluded · Classic-only external web scanning; out of offline Portable scope |
 | `CART-02-Misconfiguration.yaml` | `037d52fc703439f20a4f200a9f0721b1f3e8a7fac58a55bc0bac8307b2312b91` | 1 | Valid (`command`, `params`) | Rejected (`YAML:document`) | Excluded · Classic-only external misconfiguration scanning; out of offline Portable scope |

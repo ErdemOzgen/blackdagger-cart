@@ -1,0 +1,24 @@
+name: sbom-component-check
+steps:
+  - name: count_components
+    action: jq.filter
+    with:
+      expression: ".items | length"
+      json: '{"items":[1,2,3,4,5,6]}'
+  - name: pick_format
+    action: data.pick
+    with:
+      key: spec
+      json: '{"spec":"CycloneDX-1.5","components":6,"verified":true}'
+  - name: render_sbom_note
+    depends: [count_components, pick_format]
+    action: template.render
+    with:
+      text: "SBOM {{ .input.spec }} validated {{ .input.components }} components (verified={{ .input.verified }})"
+      json: '{"spec":"CycloneDX-1.5","components":6,"verified":true}'
+  - name: save_sbom_check
+    depends: [render_sbom_note]
+    action: artifact.write
+    with:
+      key: sbom_verification
+      value: "cyclonedx-6-verified"

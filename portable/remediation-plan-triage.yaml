@@ -1,0 +1,24 @@
+name: remediation-plan-triage
+steps:
+  - name: count_items
+    action: jq.filter
+    with:
+      expression: ".items | add"
+      json: '{"items":[1,2,4]}'
+  - name: render_plan
+    depends: [count_items]
+    action: template.render
+    with:
+      text: "Remediation batch {{ .input.batch }} covers {{ .input.total }} tracked fixes"
+      json: '{"batch":"2026-Q4","total":7}'
+  - name: confirm_batch
+    depends: [render_plan]
+    action: human.task
+    with:
+      message: "Confirm offline remediation priority order"
+  - name: write_ticket
+    depends: [confirm_batch]
+    action: artifact.write
+    with:
+      key: remediation_batch
+      value: "2026-Q4-approved"

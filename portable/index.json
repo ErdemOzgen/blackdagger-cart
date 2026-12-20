@@ -32,6 +32,41 @@
       "description": "Exercise workflow state writes, reads, diffs and listing before emitting a migration summary.",
       "sha256": "f45eb3f6d1d4bf908f1c20f2c93ba14c4de607ffa8439f9f138131a8d77be95d",
       "mode": "actions"
+    },
+    {
+      "id": "sbom-component-check",
+      "title": "SBOM component check",
+      "description": "Count offline SBOM entries, extract format metadata, render a verification brief and archive the artifact.",
+      "mode": "actions",
+      "sha256": "4d6bfac3c574f994ce50e03a1a7c417f691f97b0c0012c46eb24516c63a991aa"
+    },
+    {
+      "id": "package-signature-gate",
+      "title": "Package signature gate",
+      "description": "Normalize package signature metadata, pause for human distribution approval and log the release decision.",
+      "mode": "actions",
+      "sha256": "4009e31fed39b89a2993db0d14f42378d0c5bc87634e8b3dff6fde3c0a0edd56"
+    },
+    {
+      "id": "config-drift-audit",
+      "title": "Config drift audit",
+      "description": "Compare baseline and observed workspace state keys offline and emit a drift summary.",
+      "mode": "actions",
+      "sha256": "c246190fea37db7d8dc384888128b8a7e88752230cf4db70b11e62fa93fdd7bd"
+    },
+    {
+      "id": "remediation-plan-triage",
+      "title": "Remediation plan triage",
+      "description": "Summarize offline remediation counts, render a priority brief, pause for sign-off and record the ticket.",
+      "mode": "actions",
+      "sha256": "1cc69d3f7d64a400f81bd651736449bf442d4d247e86d80226320041feece97f"
+    },
+    {
+      "id": "bundle-rollback-drill",
+      "title": "Bundle rollback drill",
+      "description": "Verify an offline bundle rollback snapshot artifact with readback and a custom wrapper log.",
+      "mode": "actions",
+      "sha256": "0c95dbf9a48bd3ba0c9bcc8851670d398957f3c6f55f9c5468f512cc87d12da1"
     }
   ]
 }

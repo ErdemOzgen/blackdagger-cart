@@ -1,0 +1,28 @@
+name: package-signature-gate
+steps:
+  - name: normalize_sig
+    action: data.convert
+    with:
+      json: '{"package":"blackcart-v3","algorithm":"ed25519","valid":true}'
+  - name: mark_verified
+    depends: [normalize_sig]
+    action: state.set
+    with:
+      key: sig_status
+      value: "ed25519-valid"
+  - name: operator_signoff
+    depends: [mark_verified]
+    action: human.task
+    with:
+      message: "Approve signed offline package for local staging"
+  - name: store_ticket
+    depends: [operator_signoff]
+    action: artifact.write
+    with:
+      key: signing_ticket
+      value: "blackcart-v3-approved"
+  - name: log_decision
+    depends: [store_ticket]
+    action: log.write
+    with:
+      message: "Signed package staging approved"
